@@ -1,5 +1,6 @@
 # Valida los datos que ingresan al sistema antes de que sean procesados
 # por la lógica del programa.
+from models import Category
 
 
 def validate_title(title):
@@ -8,14 +9,6 @@ def validate_title(title):
         return False
 
     return True
-
-
-print("Validacion del titulo con o sin espacios")
-print(validate_title("Pizza"))
-print(validate_title(""))
-print(validate_title("   "))
-print(validate_title("Supermarket"))
-print(validate_title("  Electricity  "))
 
 
 def validate_amount(amount):
@@ -30,14 +23,6 @@ def validate_amount(amount):
         return False
 
 
-print("\nValidacion del monton: entero o con decimales")
-print(validate_amount(100))
-print(validate_amount(25.50))
-print(validate_amount(0))
-print(validate_amount(-50))
-print(validate_amount("hola"))
-
-
 def validate_transaction_type(transaction_type):
 
     if transaction_type.lower() == "income" or transaction_type.lower() == "expense":
@@ -48,7 +33,31 @@ def validate_transaction_type(transaction_type):
         return False
 
 
-print("\nValidacion de la trasaccion: entrada o gasto")
+def validate_category(category):
+
+    if isinstance(category, Category):
+
+        return True
+
+    else:
+        return False
+
+
+print("Validacion del titulo con o sin espacios")
+print(validate_title("Pizza"))
+print(validate_title(""))
+print(validate_title("   "))
+print(validate_title("Supermarket"))
+print(validate_title("  Electricity  "))
+
+print("\nValidacion del monton: entero o con decimales")
+print(validate_amount(100))
+print(validate_amount(25.50))
+print(validate_amount(0))
+print(validate_amount(-50))
+print(validate_amount("hola"))
+
+print("\nValidacion de la transaccion: entrada o gasto")
 print(validate_transaction_type("Income"))
 print(validate_transaction_type("INCOME"))
 print(validate_transaction_type("income"))
@@ -57,3 +66,13 @@ print(validate_transaction_type("EXPENSE"))
 print(validate_transaction_type("expense"))
 print(validate_transaction_type("Test"))
 print(validate_transaction_type("TEST"))
+
+
+Name: Food
+Color: "#FFA500"
+
+category1 = Category("Food", "FFA500")
+
+print("Validacion de categoria")
+print(validate_category(category1))
+print(validate_category("Food"))
