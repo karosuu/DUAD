@@ -1,6 +1,7 @@
 # Valida los datos que ingresan al sistema antes de que sean procesados
 # por la lógica del programa.
 from models import Category
+from datetime import datetime
 
 
 def validate_title(title):
@@ -43,6 +44,15 @@ def validate_category(category):
         return False
 
 
+def validate_date(date):
+    try:
+        date = datetime.strptime(date, "%d/%m/%Y")
+    except ValueError:
+        return False
+
+    return True
+
+
 print("Validacion del titulo con o sin espacios")
 print(validate_title("Pizza"))
 print(validate_title(""))
@@ -68,11 +78,18 @@ print(validate_transaction_type("Test"))
 print(validate_transaction_type("TEST"))
 
 
+print("\nValidacion de categoria")
 Name: Food
 Color: "#FFA500"
 
 category1 = Category("Food", "FFA500")
-
-print("Validacion de categoria")
 print(validate_category(category1))
 print(validate_category("Food"))
+
+print("\nValidacion de fecha")
+print(validate_date("16/12/2026"))
+print(validate_date("09/11/1983"))
+print(validate_date("31/02/2026"))
+print(validate_date("25/13/2026"))
+print(validate_date("hola"))
+print(validate_date("2026-12-16"))
