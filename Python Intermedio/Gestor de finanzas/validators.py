@@ -52,6 +52,15 @@ def validate_date(date):
 
     return True
 
+def validate_future_date(date):
+    today = datetime.now().date()
+    transaction_date = datetime.strptime(date, "%d/%m/%Y").date()
+    
+    if transaction_date > today:
+        return False
+    
+    else:
+        return True
 
 print("Validacion del titulo con o sin espacios")
 print(validate_title("Pizza"))
@@ -93,3 +102,8 @@ print(validate_date("31/02/2026"))
 print(validate_date("25/13/2026"))
 print(validate_date("hola"))
 print(validate_date("2026-12-16"))
+
+print("\nValidacion de fecha futura")
+print(validate_future_date("15/12/2026"))
+print(validate_future_date("16/12/2026"))
+print(validate_future_date("17/12/2026"))
